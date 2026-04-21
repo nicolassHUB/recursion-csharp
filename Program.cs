@@ -1,276 +1,73 @@
-﻿using System;
-using System.Collections.Generic;
+using System;
 
-public class Usuario
+class Recursividade
 {
-    public string Email { get; set; }
-    public string Senha { get; set; }
-    public string Nome { get; set; }
-    public string Login { get; set; }
-    public string NumUsuario { get; set; }
-    public DateTime DataCadastro { get; set; }
+    private int num { get; set; }
+    private int[] v { get; set; }
 
-    public bool VerificarLogin(string senhaDigitada) 
+    public Recursividade(int Num, int[] V)
     {
-        return this.Senha == senhaDigitada;
-    }
-}
-
-public class Cliente : Usuario
-{
-    public string NomeCliente { get; set; }
-    public string Endereco { get; set; }
-    public string InfoCartaoCredito { get; set; }
-    public string InfoFrete { get; set; }
-    public float SaldoConta { get; set; }
-
-    public void Registrar() 
-    {
-        Console.WriteLine("==== REGISTRAR CLIENTE ====");
-        Console.Write("Nome: ");
-        NomeCliente = Console.ReadLine();
-        Console.Write("Endereco: ");
-        Endereco = Console.ReadLine();
-        Console.Write("Cartao de Credito: ");
-        InfoCartaoCredito = Console.ReadLine();
-        Console.Write("Frete: ");
-        InfoFrete = Console.ReadLine();
-        Console.Write("Saldo: ");
-        float.TryParse(Console.ReadLine(), out float saldo);
-        SaldoConta = saldo;
-        DataCadastro = DateTime.Now;
+        this.num = Num;
+        this.v = V;
     }
 
-    public void LoginCliente() 
-    { 
-        Console.WriteLine("==== LOGIN CLIENTE ====");
-        Console.Write("Login: ");
-        string log = Console.ReadLine();
-        Console.Write("Senha: ");
-        string sen = Console.ReadLine();
-        if (VerificarLogin(sen)) 
-            Console.WriteLine("Acesso confirmado.");
-        else 
-            Console.WriteLine("Senha incorreta.");
-    } 
-
-    public void AtualizarLogin() 
+    // ATIVIDADE 1 - Fatorial
+    public static int Atividade_1(Recursividade numero, int index)
     {
-        Console.WriteLine("==== ATUALIZAR LOGIN ===="); 
-        Console.Write("Digite Senha Atual: ");
-        if (VerificarLogin(Console.ReadLine())) {
-            Console.Write("Novo Email: ");
-            Email = Console.ReadLine();
-            Console.Write("Nova Senha: ");
-            Senha = Console.ReadLine();
+        if (index > numero.num)
+        {
+            return 1;
         }
+        return index * Atividade_1(numero, index + 1);
+    }
+
+    // ATIVIDADE 3 - Soma dos elementos do vetor
+    public static int Atividade_3(int[] v, int index)
+    {
+        if (index >= v.Length)
+        {
+            return 0;
+        }
+        return v[index] + Atividade_3(v, index + 1);
+    }
+
+    // ATIVIDADE 5 - Potência (x^n)
+    public static int Atividade_5(int x, int n)
+    {
+        if (n == 0)
+        {
+            return 1;
+        }
+        return x * Atividade_5(x, n - 1);
+    }
+
+    // Método para mostrar resultados
+    public void Mostrar()
+    {
+        Console.WriteLine("==== ATIVIDADE 01 ====");
+        Console.WriteLine("Crie um método recursivo que receba um número inteiro positivo n e retorne o valor de n!. Considere que 0! = 1.");
+        int resultado1 = Atividade_1(this, 1);
+        Console.WriteLine("Resultado: " + resultado1);
+
+        Console.WriteLine("\n==== ATIVIDADE 03 ====");
+        Console.WriteLine("Crie um método recursivo que receba um vetor de inteiros e retorne a soma de todos os seus elementos.");
+        int resultado3 = Atividade_3(this.v, 0);
+        Console.WriteLine("Resultado: " + resultado3);
+
+        Console.WriteLine("\n==== ATIVIDADE 05 ====");
+        Console.WriteLine("Crie um método recursivo que calcule x^n, onde x é um número inteiro e n é um inteiro não negativo.");
+        int resultado5 = Atividade_5(2, this.num); // exemplo: 2^n
+        Console.WriteLine("Resultado: " + resultado5);
     }
 }
 
-public class Administrador : Usuario 
-{
-    public string NomeAdm { get; set; }
-    public string EmailAdm { get; set; }
-
-    public void AtualizarCatalogo() 
-    {
-        Console.WriteLine("==== ATUALIZAR CATÁLOGO ====");
-        Console.Write("Nome do Produto: ");
-        string prod = Console.ReadLine();
-        Console.Write("Ação [Add/Rem]: ");
-        string acao = Console.ReadLine();
-        Console.WriteLine($"Produto {prod} atualizado ({acao}) com sucesso.");
-    }
-}
-
-public class Produto
-{
-    public string NomeProduto { get; set; }
-    public string Material { get; set; }
-    public string Status { get; set; }
-    public string Tamanho { get; set; }
-    public int QuantidadeDisponivel { get; set; }
-    public string Favoritar { get; set; }
-
-    public void StatusProduto() 
-    {
-        Console.WriteLine("==== STATUS PRODUTO ====");
-        Console.Write("Novo Status: ");
-        Status = Console.ReadLine();
-    }
-
-    public void AtualizarQuantidadeDisponivel() 
-    {
-        Console.WriteLine("==== ATUALIZAR ESTOQUE ====");
-        Console.Write("Quantidade: ");
-        int.TryParse(Console.ReadLine(), out int qtd);
-        QuantidadeDisponivel = qtd;
-    }
-
-    public void AtualizarFavoritar() 
-    {
-        Console.WriteLine("==== FAVORITAR ====");
-        Console.Write("Favorito [S/N]: ");
-        Favoritar = Console.ReadLine();
-    }
-}
-
-public class Favoritos
-{
-    public string NomeProduto { get; set; }
-    public string Material { get; set; }
-    public string Status { get; set; }
-    public string Tamanho { get; set; }
-
-    public void StatusFavorito() 
-    {
-        Console.WriteLine("==== STATUS FAVORITO ====");
-        Console.Write("Observação: ");
-        string obs = Console.ReadLine();
-        Console.WriteLine("Status do favorito atualizado.");
-    }
-}
-
-public class CarrinhoDeCompra
-{
-    public int NumCarrinho { get; set; }
-    public int NumProduto { get; set; }
-    public int Quantidade { get; set; }
-    public string DataAdicionado { get; set; } // Alterado para string para facilitar
-
-    public void AtualizarQuantidade() 
-    {
-        Console.WriteLine("==== QNT NO CARRINHO ====");
-        Console.Write("Nova Quantidade: ");
-        int.TryParse(Console.ReadLine(), out int qtd);
-        Quantidade = qtd;
-    }
-
-    public void AdicionarItemCarrinho() 
-    {
-        Console.WriteLine("==== ADICIONAR ITEM ====");
-        Console.Write("ID do Produto: ");
-        int.TryParse(Console.ReadLine(), out int id);
-        NumProduto = id;
-    }
-
-    public void VerDetalhesCarrinho() 
-    {
-        Console.WriteLine("==== DETALHES CARRINHO ====");
-        Console.WriteLine($"Carrinho nº: {NumCarrinho} | Itens: {Quantidade}");
-    }
-
-    public void FinalizarPedido() 
-    {
-        Console.WriteLine("==== FINALIZAR PEDIDO ====");
-        Console.Write("Confirmar [S/N]: ");
-        string conf = Console.ReadLine();
-        if(conf?.ToUpper() == "S") Console.WriteLine("Pedido enviado para processamento.");
-    }
-}
-
-public class InformacoesDeEnvio
-{
-    public int NumFrete { get; set; }
-    public string TipoFrete { get; set; }
-    public float PrecoFrete { get; set; }
-    public float PrecoRegiaoFrete { get; set; }
-
-    public void AtualizarPrecoFrete() 
-    {
-        Console.WriteLine("==== ATUALIZAR FRETE ====");
-        Console.Write("Novo Preco: ");
-        float.TryParse(Console.ReadLine(), out float preco);
-        PrecoFrete = preco;
-    }
-}
-
-public class Pedido
-{
-    public int NumPedido { get; set; }
-    public string NomePedido { get; set; }
-    public string DataCriacao { get; set; }
-    public string Status { get; set; }
-    public string NomeCliente { get; set; }
-    public string NumCliente { get; set; }
-    public string NumFrete { get; set; }
-
-    public void EfetuarPedido() 
-    {
-        Console.WriteLine("==== EFETUAR PEDIDO ====");
-        Console.Write("Nome do Pedido: ");
-        NomePedido = Console.ReadLine();
-        Status = "Processando";
-        DataCriacao = DateTime.Now.ToString();
-        Console.WriteLine("Pedido efetuado com sucesso!");
-    }
-}
-
-public class DetalhesPedido
-{
-    public int NumPedido { get; set; }
-    public string NomePedido { get; set; }
-    public int Quantidade { get; set; }
-    public float PrecoUnidade { get; set; }
-    public float Subtotal { get; set; } 
-
-    public void CalcuPreco() 
-    {
-        Console.WriteLine("==== CALCULAR PREÇO ====");
-        Console.Write("Preço Unidade: ");
-        float.TryParse(Console.ReadLine(), out float preco);
-        PrecoUnidade = preco;
-        Console.Write("Quantidade: ");
-        int.TryParse(Console.ReadLine(), out int qtd);
-        Quantidade = qtd;
-        Subtotal = PrecoUnidade * Quantidade;
-        Console.WriteLine($"Subtotal: {Subtotal}");
-    }
-}
-
-public class Program
+public class HelloWorld
 {
     public static void Main(string[] args)
     {
-        Cliente cliente = new Cliente();
-        cliente.Login = "user123";
-        cliente.Senha = "1234";    
-        
-        cliente.Registrar();
-        Console.WriteLine("\n");
+        int[] vetor = { 1, 2, 3, 4 };
 
-        cliente.LoginCliente();
-        Console.WriteLine("\n");
-
-        Produto notebook = new Produto();
-        notebook.NomeProduto = "Notebook Gamer";
-        notebook.AtualizarQuantidadeDisponivel();
-        notebook.StatusProduto();
-        Console.WriteLine("\n");
-
-        CarrinhoDeCompra meuCarrinho = new CarrinhoDeCompra();
-        meuCarrinho.NumCarrinho = 101;
-        meuCarrinho.AdicionarItemCarrinho();
-        meuCarrinho.AtualizarQuantidade();
-        meuCarrinho.VerDetalhesCarrinho();
-        Console.WriteLine("\n");
-
-        DetalhesPedido detalhes = new DetalhesPedido();
-        detalhes.CalcuPreco();
-        Console.WriteLine("\n");
-
-        InformacoesDeEnvio envio = new InformacoesDeEnvio();
-        envio.AtualizarPrecoFrete();
-        
-        Pedido novoPedido = new Pedido();
-        novoPedido.NumPedido = 5001;
-        novoPedido.EfetuarPedido();
-
-        Console.WriteLine("\n--- ÁREA DO ADMINISTRADOR ---");
-        Administrador adm = new Administrador();
-        adm.AtualizarCatalogo();
-
-        Console.WriteLine("\nSistema finalizado. Pressione qualquer tecla para sair.");
-        Console.ReadKey();
+        Recursividade atv = new Recursividade(4, vetor);
+        atv.Mostrar();
     }
 }
